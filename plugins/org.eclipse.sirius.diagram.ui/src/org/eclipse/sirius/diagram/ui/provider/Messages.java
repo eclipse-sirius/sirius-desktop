@@ -569,6 +569,9 @@ public final class Messages {
     public static String DiagramEditPartService_imageExportException;
 
     @TranslatableMessage
+    public static String DiagramEditPartService_jpegWriterUnavailable;
+
+    @TranslatableMessage
     public static String DiagramElementEditPartOperation_partDeactivationError;
 
     @TranslatableMessage

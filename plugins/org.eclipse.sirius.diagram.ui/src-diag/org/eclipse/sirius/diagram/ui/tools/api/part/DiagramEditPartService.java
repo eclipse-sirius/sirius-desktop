@@ -24,9 +24,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.text.MessageFormat;
+import java.util.Iterator;
 import java.util.List;
 
+import javax.imageio.IIOImage;
 import javax.imageio.ImageIO;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageOutputStream;
+import javax.imageio.stream.MemoryCacheImageOutputStream;
 
 import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IResource;
@@ -250,8 +255,11 @@ public class DiagramEditPartService extends org.eclipse.gmf.runtime.diagram.ui.r
             } else {
                 Image image = gen.createConstrainedSWTImageDecriptorForParts(editParts, maxWidth, maxHeight, useMargins).createImage();
                 monitor.worked(1);
-                saveToOutputStream(stream, image, format, monitor);
-                image.dispose();
+                try {
+                    saveToOutputStream(stream, image, format, monitor);
+                } finally {
+                    image.dispose();
+                }
             }
             result = stream.toByteArray();
         } catch (IOException e) {
@@ -436,24 +444,10 @@ public class DiagramEditPartService extends org.eclipse.gmf.runtime.diagram.ui.r
         refreshLocal(destination);
     }
 
-    private void saveToOutputStream(OutputStream stream, Image image, ImageFileFormat imageFormat, IProgressMonitor monitor) {
+    private void saveToOutputStream(OutputStream stream, Image image, ImageFileFormat imageFormat, IProgressMonitor monitor) throws IOException {
         monitor.worked(1);
         if (imageFormat.equals(ImageFileFormat.JPEG) || imageFormat.equals(ImageFileFormat.JPG)) {
-            // SWT's ImageLoader silently produces empty output for JPEG on modern
-            // platforms. Use Java's built-in ImageIO encoder instead, compositing
-            // transparent pixels against white since JPEG has no alpha channel.
-            try {
-                BufferedImage argbImage = ImageConverter.convertFromImageData(image.getImageData());
-                BufferedImage rgbImage = new BufferedImage(argbImage.getWidth(), argbImage.getHeight(), BufferedImage.TYPE_INT_RGB);
-                Graphics2D g2d = rgbImage.createGraphics();
-                g2d.setColor(Color.WHITE);
-                g2d.fillRect(0, 0, rgbImage.getWidth(), rgbImage.getHeight());
-                g2d.drawImage(argbImage, 0, 0, null);
-                g2d.dispose();
-                ImageIO.write(rgbImage, "jpeg", stream); //$NON-NLS-1$
-            } catch (IOException ex) {
-                throw new RuntimeException(ex);
-            }
+            saveJPEGToOutputStream(stream, image.getImageData());
         } else {
             ImageData imageData = image.getImageData();
             // In original CopyToImageUtil class, the reduction to a "8BitPalette"
@@ -473,13 +467,58 @@ public class DiagramEditPartService extends org.eclipse.gmf.runtime.diagram.ui.r
             imageLoader.data = new ImageData[] { imageData };
             imageLoader.logicalScreenHeight = image.getBounds().width;
             imageLoader.logicalScreenHeight = image.getBounds().height;
-            if (imageFormat.equals(ImageFileFormat.JPG)) {
-                imageLoader.compression = 100;
-            }
             imageLoader.save(stream, imageFormat.getOrdinal());
         }
 
         monitor.worked(1);
+    }
+
+    /**
+     * Encodes a JPEG image without the SWT GTK native encoder, which can silently fail when its RGBA input is rejected.
+     * Transparent pixels are composited against white because JPEG does not support alpha.
+     *
+     * @param stream
+     *            the destination stream, which remains open
+     * @param imageData
+     *            the image to encode
+     * @throws IOException
+     *             if no JPEG writer is available or encoding fails
+     */
+    private static void saveJPEGToOutputStream(OutputStream stream, ImageData imageData) throws IOException {
+        Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("jpeg"); //$NON-NLS-1$
+        if (!writers.hasNext()) {
+            throw new IOException(Messages.DiagramEditPartService_jpegWriterUnavailable);
+        }
+        ImageWriter writer = writers.next();
+        try {
+            BufferedImage argbImage = ImageConverter.convertFromImageData(imageData);
+            BufferedImage rgbImage = new BufferedImage(argbImage.getWidth(), argbImage.getHeight(), BufferedImage.TYPE_INT_RGB);
+            Graphics2D graphics = rgbImage.createGraphics();
+            try {
+                graphics.setColor(Color.WHITE);
+                graphics.fillRect(0, 0, rgbImage.getWidth(), rgbImage.getHeight());
+                graphics.drawImage(argbImage, 0, 0, null);
+            } finally {
+                graphics.dispose();
+            }
+
+            try (ImageOutputStream output = createJPEGOutputStream(stream)) {
+                writer.setOutput(output);
+                writer.write(null, new IIOImage(rgbImage, null, null), writer.getDefaultWriteParam());
+            }
+        } finally {
+            writer.dispose();
+        }
+    }
+
+    private static ImageOutputStream createJPEGOutputStream(OutputStream stream) {
+        ImageOutputStream output = null;
+        try {
+            output = ImageIO.createImageOutputStream(stream);
+        } catch (IOException | IllegalArgumentException e) {
+            // ImageIO can reject a cache directory that has been removed since it was configured.
+        }
+        return output != null ? output : new MemoryCacheImageOutputStream(stream);
     }
 
     /**
