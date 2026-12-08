@@ -67,7 +67,7 @@
     <sonar.skipDesign>true</sonar.skipDesign>
     <!-- The path where the xml coverage reports are generated (during the goal "report" of the phase "verify" of the build). -->
     <sonar.coverage.jacoco.xmlReportPaths>${project.basedir}/target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
-    <sonar.java.source>17</sonar.java.source>
+    <sonar.java.source>21</sonar.java.source>
     <!-- Path to exclude from the sonar analysis: quality, security, reliability... Use project relative paths (project in the Sonar sense), and not module relative paths -->
     <!-- Generated code is not supposed to be analysed, neither html&js code (problem on Eclipse side) -->
     <sonar.exclusions>plugins/*/src-gen/**/*, plugins/*/xtend-gen/**/*,**/*.css,**/*.html,**/*.js</sonar.exclusions>
@@ -119,7 +119,7 @@
         <groupId>org.eclipse.tycho</groupId>
         <artifactId>target-platform-configuration</artifactId>
         <configuration>
-          <executionEnvironment>JavaSE-21</executionEnvironment>
+          <executionEnvironment>JavaSE-25</executionEnvironment>
           <target>
             <artifact>
               <groupId>org.eclipse.sirius</groupId>
