@@ -5,10 +5,9 @@ include "../modules/elk-0.9.tpd"
 include "../modules/shared-license.tpd"
 include "../modules/gmf-runtime-1.16.tpd" with source, requirements
 
-location Acceleo_4.2_AQL_8.1 "https://download.eclipse.org/acceleo/updates/releases/4.2/R202510230846/" {
+location Acceleo_4.2_AQL_8.1 "https://download.eclipse.org/acceleo/updates/releases/4.2/R202611261342/" {
 	org.eclipse.acceleo.query.feature.group lazy
 	org.eclipse.acceleo.query.source.feature.group lazy
-	
 	org.antlr.antlr4-runtime lazy
 }
 
