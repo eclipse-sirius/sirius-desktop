@@ -184,4 +184,10 @@
   <eSubpackages name="ClassWithLongName">
     <eClassifiers xsi:type="ecore:EClass" name="AClassWithAVeryVeryVeryVeryLongName"/>
   </eSubpackages>
+  <eSubpackages name="packageWithSelfLoop">
+    <eClassifiers xsi:type="ecore:EClass" name="MyClass">
+      <eStructuralFeatures xsi:type="ecore:EReference" name="toSelf" eType="#//packageWithSelfLoop/MyClass"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+  </eSubpackages>
 </ecore:EPackage>
