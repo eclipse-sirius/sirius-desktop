@@ -1831,6 +1831,28 @@ public class SimpleELKLayoutTest extends SiriusDiagramTestCase {
      *            without modification
      */
     protected void testArrangeAllResult_ForPackageResetOrigin(String diagramName, boolean withHorizontalEdgeCase, boolean withVerticalEdgeCase, boolean forceRectilinear) {
+        testArrangeAllResult_ForPackageResetOrigin(diagramName, withHorizontalEdgeCase, withVerticalEdgeCase, forceRectilinear, false);
+    }
+
+    /**
+     * Makes sure that no diagram element are not in the margin area of {20x20}.<BR/>
+     * This method should be used for diagram on the package "resetOriginCases".
+     * 
+     * @param diagramName
+     *            The name of the diagram to use
+     * @param withHorizontalEdgeCase
+     *            true if the diagram contains at least one edge outside of the bounding box of nodes on the horizontal
+     *            axis, false otherwise.
+     * @param withVerticalEdgeCase
+     *            true if the diagram contains at least one edge outside of the bounding box of nodes on the vertical
+     *            axis, false otherwise.
+     * @param forceRectilinear
+     *            true to modify the VSM and add the property EdgeRouting.ORTHOGONAL, false to use the current VSM
+     *            without modification
+     * @param withLabelOnEdge
+     *            true if the edge outside of the bounding box has a label, false otherwise
+     */
+    protected void testArrangeAllResult_ForPackageResetOrigin(String diagramName, boolean withHorizontalEdgeCase, boolean withVerticalEdgeCase, boolean forceRectilinear, boolean withLabelOnEdge) {
         if (forceRectilinear) {
             DDiagram currentDiagram = (DDiagram) getRepresentationsByName(diagramName).toArray()[0];
             setDefaultRoutingStyle(currentDiagram.getDescription().getName(), org.eclipse.elk.core.options.EdgeRouting.ORTHOGONAL);
@@ -1851,11 +1873,15 @@ public class SimpleELKLayoutTest extends SiriusDiagramTestCase {
         // * jumpLinkSize, ie 10 pixels , used in
         // org.eclipse.gmf.runtime.draw2d.ui.figures.PolylineConnectionEx#getBounds())
         // * expand, ie 1 pixel, used in org.eclipse.draw2d.Polyline.getBounds()
+        int shrinkValue = 15;
+        if (withLabelOnEdge) {
+            shrinkValue -= 1;
+        }
         if (withVerticalEdgeCase) {
-            boundingbox.shrink(15, 0);
+            boundingbox.shrink(shrinkValue, 0);
         }
         if (withHorizontalEdgeCase) {
-            boundingbox.shrink(0, 15);
+            boundingbox.shrink(0, shrinkValue);
         }
         assertEquals("Wrong x coordinate for the bounding box of all diagram elements.", ResetOriginChangeModelOperation.MARGIN, boundingbox.x());
         assertEquals("Wrong y coordinate for the bounding box of all diagram elements.", ResetOriginChangeModelOperation.MARGIN, boundingbox.y());
@@ -1875,6 +1901,20 @@ public class SimpleELKLayoutTest extends SiriusDiagramTestCase {
      */
     public void testArrangeAllResultForRectilinearEdges() {
         testArrangeAllResultForEdgesRoutingStyle("simpleDiagramWithRectilinearEdges", "to2", Routing.RECTILINEAR, "toA2", Routing.RECTILINEAR, Routing.RECTILINEAR);
+    }
+
+    /**
+     * Makes sure that a diagram containing a self loop is correctly layouted.
+     */
+    public void testArrangeAllResultForSelfLoopEdgeOnNode() {
+        testArrangeAllResult_ForPackageResetOrigin("diagramWithSelfLoopOnNode", true, false, false, true);
+    }
+
+    /**
+     * Makes sure that a diagram containing a self loop is correctly layouted.
+     */
+    public void testArrangeAllResultForSelfLoopEdgeOnContainer() {
+        testArrangeAllResult_ForPackageResetOrigin("diagramWithSelfLoopOnContainer", false, true, false, true);
     }
 
     /**

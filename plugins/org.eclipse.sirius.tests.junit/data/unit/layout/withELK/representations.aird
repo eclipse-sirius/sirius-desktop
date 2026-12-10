@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:description="http://www.eclipse.org/sirius/description/1.1.0" xmlns:description_1="http://www.eclipse.org/sirius/diagram/description/1.1.0" xmlns:diagram="http://www.eclipse.org/sirius/diagram/1.1.0" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:style="http://www.eclipse.org/sirius/diagram/description/style/1.1.0" xmlns:viewpoint="http://www.eclipse.org/sirius/1.1.0" xsi:schemaLocation="http://www.eclipse.org/sirius/description/1.1.0 http://www.eclipse.org/sirius/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description http://www.eclipse.org/sirius/diagram/description/style/1.1.0 http://www.eclipse.org/sirius/diagram/1.1.0#//description/style">
-  <viewpoint:DAnalysis uid="_-CmScJjZEemHnMaPJFLfQA" selectedViews="_tX8dkJjaEemHnMaPJFLfQA" version="15.4.3.202406261640">
+  <viewpoint:DAnalysis uid="_-CmScJjZEemHnMaPJFLfQA" selectedViews="_tX8dkJjaEemHnMaPJFLfQA" version="15.4.16.202610070916">
     <semanticResources>My.ecore</semanticResources>
     <eAnnotations xmi:type="description:DAnnotationEntry" uid="_yWuLsOhqEe68mIBy0z_hpw" source="LineCustomColors">
       <details>0,128,192</details>
@@ -154,6 +154,14 @@
       <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_JYuh0LEaEfGQCfRg5I0aDg" name="simpleDiagramWithLabelOutside" repPath="#_JYt6wLEaEfGQCfRg5I0aDg" changeId="1789486149747">
         <description xmi:type="description_1:DiagramDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithLabelOutside']"/>
         <target xmi:type="ecore:EPackage" href="My.ecore#//ClassWithLongName"/>
+      </ownedRepresentationDescriptors>
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_HqGbsPSYEfGg8etikmkbSg" name="diagramWithSelfLoopOnNode" repPath="#_HqDYYPSYEfGg8etikmkbSg" changeId="1796909013959">
+        <description xmi:type="description_1:DiagramDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']"/>
+        <target xmi:type="ecore:EPackage" href="My.ecore#//packageWithSelfLoop"/>
+      </ownedRepresentationDescriptors>
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_3l9iUvSaEfGg8etikmkbSg" name="diagramWithSelfLoopOnContainer" repPath="#_3l9iUPSaEfGg8etikmkbSg" changeId="1796909000698">
+        <description xmi:type="description_1:DiagramDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']"/>
+        <target xmi:type="ecore:EPackage" href="My.ecore#//packageWithSelfLoop"/>
       </ownedRepresentationDescriptors>
     </ownedViews>
   </viewpoint:DAnalysis>
@@ -9185,5 +9193,167 @@
     <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_JYt6wbEaEfGQCfRg5I0aDg"/>
     <activatedLayers xmi:type="description_1:Layer" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithLabelOutside']/@defaultLayer"/>
     <target xmi:type="ecore:EPackage" href="My.ecore#//ClassWithLongName"/>
+  </diagram:DSemanticDiagram>
+  <diagram:DSemanticDiagram uid="_HqDYYPSYEfGg8etikmkbSg">
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_HqNJYPSYEfGg8etikmkbSg" source="GMF_DIAGRAMS">
+      <data xmi:type="notation:Diagram" xmi:id="_HqNJYfSYEfGg8etikmkbSg" type="Sirius" element="_HqDYYPSYEfGg8etikmkbSg" measurementUnit="Pixel">
+        <children xmi:type="notation:Node" xmi:id="_HqW6YPSYEfGg8etikmkbSg" type="2001" element="_HqNJY_SYEfGg8etikmkbSg">
+          <children xmi:type="notation:Node" xmi:id="_HqW6Y_SYEfGg8etikmkbSg" type="5002">
+            <layoutConstraint xmi:type="notation:Location" xmi:id="_HqW6ZPSYEfGg8etikmkbSg" y="5"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_HqgrYPSYEfGg8etikmkbSg" type="3003" element="_HqNJZPSYEfGg8etikmkbSg">
+            <styles xmi:type="notation:ShapeStyle" xmi:id="_HqgrYfSYEfGg8etikmkbSg" fontName="Segoe UI"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HqgrYvSYEfGg8etikmkbSg"/>
+          </children>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_HqW6YfSYEfGg8etikmkbSg" fontName="Segoe UI" fontHeight="12"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_5jXYQPScEfGg8etikmkbSg" x="17" y="17" width="154" height="86"/>
+        </children>
+        <styles xmi:type="notation:DiagramStyle" xmi:id="_HqNJYvSYEfGg8etikmkbSg"/>
+        <edges xmi:type="notation:Edge" xmi:id="_HqigkPSYEfGg8etikmkbSg" type="4001" element="_HqNJZvSYEfGg8etikmkbSg" source="_HqW6YPSYEfGg8etikmkbSg" target="_HqW6YPSYEfGg8etikmkbSg">
+          <children xmi:type="notation:Node" xmi:id="_HqjHoPSYEfGg8etikmkbSg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_5jXYRPScEfGg8etikmkbSg" x="-803" y="-351"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_HqjHovSYEfGg8etikmkbSg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HqjHo_SYEfGg8etikmkbSg" x="73" y="85"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_HqjHpPSYEfGg8etikmkbSg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_HqjHpfSYEfGg8etikmkbSg" x="31" y="10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_HqigkfSYEfGg8etikmkbSg" routing="Rectilinear"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_HqigkvSYEfGg8etikmkbSg" fontName="Segoe UI" fontHeight="12"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Hqigk_SYEfGg8etikmkbSg" points="[102, 17, 102, 17]$[153, 17, 153, 17]$[153, 187, 153, 187]$[68, 187, 68, 187]$[68, 85, 68, 85]$[17, 85, 17, 85]$[17, 51, 17, 51]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_HqjHpvSYEfGg8etikmkbSg" id="(0.3336622807017544,0.39889579020013805)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_HqjHp_SYEfGg8etikmkbSg" id="(0.3336622807017544,0.39889579020013805)"/>
+        </edges>
+      </data>
+    </ownedAnnotationEntries>
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_HqNJa_SYEfGg8etikmkbSg" source="DANNOTATION_CUSTOMIZATION_KEY">
+      <data xmi:type="diagram:ComputedStyleDescriptionRegistry" uid="_HqNJbPSYEfGg8etikmkbSg"/>
+    </ownedAnnotationEntries>
+    <ownedDiagramElements xmi:type="diagram:DNode" uid="_HqNJY_SYEfGg8etikmkbSg" name="MyClass" outgoingEdges="_HqNJZvSYEfGg8etikmkbSg" incomingEdges="_HqNJZvSYEfGg8etikmkbSg" width="3" height="3" resizeKind="NSEW">
+      <target xmi:type="ecore:EClass" href="My.ecore#//packageWithSelfLoop/MyClass"/>
+      <semanticElements xmi:type="ecore:EClass" href="My.ecore#//packageWithSelfLoop/MyClass"/>
+      <ownedStyle xmi:type="diagram:Square" uid="_HqNJZPSYEfGg8etikmkbSg" labelSize="12" borderColor="39,76,114" labelPosition="node" color="114,159,207">
+        <description xmi:type="style:SquareDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']/@defaultLayer/@nodeMappings[name='Classes']/@style"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:NodeMapping" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']/@defaultLayer/@nodeMappings[name='Classes']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_HqNJZvSYEfGg8etikmkbSg" name="toSelf" sourceNode="_HqNJY_SYEfGg8etikmkbSg" targetNode="_HqNJY_SYEfGg8etikmkbSg">
+      <target xmi:type="ecore:EReference" href="My.ecore#//packageWithSelfLoop/MyClass/toSelf"/>
+      <semanticElements xmi:type="ecore:EReference" href="My.ecore#//packageWithSelfLoop/MyClass/toSelf"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_5jXYQvScEfGg8etikmkbSg" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <customFeatures>routingStyle</customFeatures>
+        <customFeatures>strokeColor</customFeatures>
+        <description xmi:type="style:EdgeStyleDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']/@defaultLayer/@edgeMappings[name='rectilinearBlueReferences']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_5jXYQ_ScEfGg8etikmkbSg" labelSize="12"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']/@defaultLayer/@edgeMappings[name='rectilinearBlueReferences']"/>
+    </ownedDiagramElements>
+    <description xmi:type="description_1:DiagramDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']"/>
+    <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_HqEmgPSYEfGg8etikmkbSg"/>
+    <activatedLayers xmi:type="description_1:Layer" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']/@defaultLayer"/>
+    <target xmi:type="ecore:EPackage" href="My.ecore#//packageWithSelfLoop"/>
+  </diagram:DSemanticDiagram>
+  <diagram:DSemanticDiagram uid="_3l9iUPSaEfGg8etikmkbSg">
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_3l9iVPSaEfGg8etikmkbSg" source="GMF_DIAGRAMS">
+      <data xmi:type="notation:Diagram" xmi:id="_3l9iVfSaEfGg8etikmkbSg" type="Sirius" element="_3l9iUPSaEfGg8etikmkbSg" measurementUnit="Pixel">
+        <children xmi:type="notation:Node" xmi:id="_3ma1UPSaEfGg8etikmkbSg" type="2002" element="_3l9iV_SaEfGg8etikmkbSg">
+          <children xmi:type="notation:Node" xmi:id="_3ma1U_SaEfGg8etikmkbSg" type="5006">
+            <layoutConstraint xmi:type="notation:Location" xmi:id="_gZBsMPSbEfGg8etikmkbSg" y="5"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_3ma1VPSaEfGg8etikmkbSg" type="7001">
+            <children xmi:type="notation:Node" xmi:id="_Ld-1oPSbEfGg8etikmkbSg" type="3007" element="_LdtI1vSbEfGg8etikmkbSg">
+              <children xmi:type="notation:Node" xmi:id="_LeAq0PSbEfGg8etikmkbSg" type="5003">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_LeAq0fSbEfGg8etikmkbSg" y="5"/>
+              </children>
+              <children xmi:type="notation:Node" xmi:id="_LeAq0vSbEfGg8etikmkbSg" type="3003" element="_LdtI1_SbEfGg8etikmkbSg">
+                <styles xmi:type="notation:ShapeStyle" xmi:id="_LeAq0_SbEfGg8etikmkbSg" fontName="Segoe UI"/>
+                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_LeAq1PSbEfGg8etikmkbSg"/>
+              </children>
+              <styles xmi:type="notation:ShapeStyle" xmi:id="_Ld-1ofSbEfGg8etikmkbSg" fontName="Segoe UI" fontHeight="12"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Ld-1ovSbEfGg8etikmkbSg" x="30" y="29" width="81" height="40"/>
+            </children>
+            <styles xmi:type="notation:SortingStyle" xmi:id="_3ma1VfSaEfGg8etikmkbSg"/>
+            <styles xmi:type="notation:FilteringStyle" xmi:id="_3ma1VvSaEfGg8etikmkbSg"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_GvxaEPSbEfGg8etikmkbSg" visible="false" type="3012" element="_GviwlvSbEfGg8etikmkbSg">
+            <children xmi:type="notation:Node" xmi:id="_GvxaE_SbEfGg8etikmkbSg" type="5010">
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_GvxaFPSbEfGg8etikmkbSg" y="5"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_Gv4HwPSbEfGg8etikmkbSg" type="3003" element="_Gviwl_SbEfGg8etikmkbSg">
+              <styles xmi:type="notation:ShapeStyle" xmi:id="_Gv4HwfSbEfGg8etikmkbSg" fontName="Segoe UI"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Gv4HwvSbEfGg8etikmkbSg"/>
+            </children>
+            <styles xmi:type="notation:ShapeStyle" xmi:id="_GvxaEfSbEfGg8etikmkbSg" fontName="Segoe UI" fontHeight="12"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_GvxaEvSbEfGg8etikmkbSg" x="37" y="60" width="91" height="35"/>
+          </children>
+          <styles xmi:type="notation:ShapeStyle" xmi:id="_3ma1UfSaEfGg8etikmkbSg" fontName="Segoe UI" fontHeight="12"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_gY_P8PSbEfGg8etikmkbSg" x="17" y="17" width="154" height="86"/>
+        </children>
+        <styles xmi:type="notation:DiagramStyle" xmi:id="_3l9iVvSaEfGg8etikmkbSg"/>
+        <edges xmi:type="notation:Edge" xmi:id="__f7vQPSaEfGg8etikmkbSg" type="4001" element="__f0agPSaEfGg8etikmkbSg" source="_3ma1UPSaEfGg8etikmkbSg" target="_3ma1UPSaEfGg8etikmkbSg">
+          <children xmi:type="notation:Node" xmi:id="__f8WUPSaEfGg8etikmkbSg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_gZBsM_SbEfGg8etikmkbSg" x="-803" y="-351"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="__f8WUvSaEfGg8etikmkbSg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="__f8WU_SaEfGg8etikmkbSg" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="__f8WVPSaEfGg8etikmkbSg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="__f8WVfSaEfGg8etikmkbSg" y="10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="__f7vQfSaEfGg8etikmkbSg" routing="Rectilinear"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="__f7vQvSaEfGg8etikmkbSg" fontName="Segoe UI" fontHeight="12"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="__f7vQ_SaEfGg8etikmkbSg" points="[103, 17, 103, 17]$[153, 17, 153, 17]$[153, 187, 153, 187]$[68, 187, 68, 187]$[68, 85, 68, 85]$[17, 85, 17, 85]$[17, 52, 17, 52]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="__f8WVvSaEfGg8etikmkbSg" id="(0.3336622807017544,0.39889579020013805)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="__f8WV_SaEfGg8etikmkbSg" id="(0.3336622807017544,0.39889579020013805)"/>
+        </edges>
+      </data>
+    </ownedAnnotationEntries>
+    <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_3mHTUPSaEfGg8etikmkbSg" source="DANNOTATION_CUSTOMIZATION_KEY">
+      <data xmi:type="diagram:ComputedStyleDescriptionRegistry" uid="_3mHTUfSaEfGg8etikmkbSg"/>
+    </ownedAnnotationEntries>
+    <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_3l9iV_SaEfGg8etikmkbSg" name="MyClass" outgoingEdges="__f0agPSaEfGg8etikmkbSg" incomingEdges="__f0agPSaEfGg8etikmkbSg">
+      <target xmi:type="ecore:EClass" href="My.ecore#//packageWithSelfLoop/MyClass"/>
+      <semanticElements xmi:type="ecore:EClass" href="My.ecore#//packageWithSelfLoop/MyClass"/>
+      <ownedBorderedNodes xmi:type="diagram:DNode" uid="_GviwlvSbEfGg8etikmkbSg" name="name" visible="false" width="1" height="1" resizeKind="NSEW">
+        <target xmi:type="ecore:EAttribute" href="My.ecore#//packageWithSelfLoop/MyClass/name"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="My.ecore#//packageWithSelfLoop/MyClass/name"/>
+        <ownedStyle xmi:type="diagram:Square" uid="_Gviwl_SbEfGg8etikmkbSg" labelSize="12" labelPosition="node" color="39,76,114">
+          <description xmi:type="style:SquareDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer/@containerMappings[name='Classes']/@borderedNodeMappings[name='attributes']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer/@containerMappings[name='Classes']/@borderedNodeMappings[name='attributes']"/>
+      </ownedBorderedNodes>
+      <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_3l9iWPSaEfGg8etikmkbSg" labelSize="12" borderColor="39,76,114" backgroundColor="114,159,207" foregroundColor="114,159,207">
+        <customFeatures>borderSize</customFeatures>
+        <customFeatures>borderSizeComputationExpression</customFeatures>
+        <customFeatures>borderColor</customFeatures>
+        <customFeatures>foregroundColor</customFeatures>
+        <description xmi:type="style:FlatContainerStyleDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer/@containerMappings[name='Classes']/@style"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:ContainerMapping" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer/@containerMappings[name='Classes']"/>
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_LdtI1vSbEfGg8etikmkbSg" name="name" width="1" height="1" resizeKind="NSEW">
+        <target xmi:type="ecore:EAttribute" href="My.ecore#//packageWithSelfLoop/MyClass/name"/>
+        <semanticElements xmi:type="ecore:EAttribute" href="My.ecore#//packageWithSelfLoop/MyClass/name"/>
+        <ownedStyle xmi:type="diagram:Square" uid="_LdtI1_SbEfGg8etikmkbSg" labelSize="12" labelColor="255,255,255" labelPosition="node" color="39,76,114">
+          <description xmi:type="style:SquareDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer/@containerMappings[name='Classes']/@subNodeMappings[name='attributes']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer/@containerMappings[name='Classes']/@subNodeMappings[name='attributes']"/>
+      </ownedDiagramElements>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="__f0agPSaEfGg8etikmkbSg" name="toSelf" sourceNode="_3l9iV_SaEfGg8etikmkbSg" targetNode="_3l9iV_SaEfGg8etikmkbSg">
+      <target xmi:type="ecore:EReference" href="My.ecore#//packageWithSelfLoop/MyClass/toSelf"/>
+      <semanticElements xmi:type="ecore:EReference" href="My.ecore#//packageWithSelfLoop/MyClass/toSelf"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_gZBsMfSbEfGg8etikmkbSg" size="2" routingStyle="manhattan" strokeColor="114,159,207">
+        <customFeatures>routingStyle</customFeatures>
+        <customFeatures>strokeColor</customFeatures>
+        <description xmi:type="style:EdgeStyleDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='SimpleDiagramWithRectilinearEdges']/@defaultLayer/@edgeMappings[name='rectilinearBlueReferences']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_gZBsMvSbEfGg8etikmkbSg" labelSize="12"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer/@edgeMappings[name='References']"/>
+    </ownedDiagramElements>
+    <description xmi:type="description_1:DiagramDescription" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']"/>
+    <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_3l9iUfSaEfGg8etikmkbSg"/>
+    <activatedLayers xmi:type="description_1:Layer" href="My.odesign#//@ownedViewpoints[name='ElkTestViewpoint']/@ownedRepresentations[name='DiagramWithContainerAndEdgesOnContainer']/@defaultLayer"/>
+    <target xmi:type="ecore:EPackage" href="My.ecore#//packageWithSelfLoop"/>
   </diagram:DSemanticDiagram>
 </xmi:XMI>
