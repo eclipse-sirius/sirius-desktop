@@ -1,6 +1,6 @@
 target "orbit" with source, requirements
 
-location Orbit-2025-09 "https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/2025-09" {
+location Orbit-2026-12 "https://download.eclipse.org/tools/orbit/simrel/orbit-aggregation/2026-12" {
 	org.apache.log4j lazy
 	org.easymock lazy
 	org.hamcrest.core [2.2.0,3.0.0)
